@@ -1,0 +1,17 @@
+---
+import ListView from '../../views/ListView.astro';
+import { url } from '../../i18n';
+import { cats, postsFor, inCategory } from '../../lib/content';
+export function getStaticPaths() {
+  return cats.map((c) => ({ params: { slug: c.slug }, props: { cat: c } }));
+}
+const lang = 'ar';
+const { cat } = Astro.props;
+const posts = inCategory(await postsFor(lang), cat.slug);
+const parent = cats.find((c) => c.slug === cat.parent);
+const top = parent ?? cat;
+const subs = cats.filter((c) => c.parent === top.slug);
+const all = await postsFor(lang);
+const chips = subs.length ? [top, ...subs].filter((c) => inCategory(all, c.slug).length).map((c) => ({ href: url(lang, `/category/${c.slug}/`), label: c[lang], current: c.slug === cat.slug })) : [];
+---
+<ListView lang={lang} title={cat[lang]} posts={posts} chips={chips} altPath={url(lang === 'ar' ? 'en' : 'ar', `/category/${cat.slug}/`)} />

@@ -1,0 +1,60 @@
+---
+import { site, type Lang } from '../i18n';
+
+type Field = { name: string; label: string; type?: 'text' | 'email' | 'tel' | 'textarea'; required?: boolean; dir?: 'ltr' | 'rtl' };
+interface Props { lang: Lang; subject: string; fields: Field[]; submit: string; sent: string }
+const { lang, subject, fields, submit, sent } = Astro.props;
+const fallback = lang === 'ar'
+  ? `سيفتح بريدك الإلكتروني برسالة جاهزة إلى ${site.email}. اضغط "إرسال" هناك.`
+  : `Your email app will open with a ready message to ${site.email}. Press send there.`;
+const failed = lang === 'ar' ? `لم تُرسل الرسالة. راسلنا مباشرة على ${site.email}` : `The message wasn't sent. Email us at ${site.email}`;
+---
+<form class="form" data-key={site.formKey} data-email={site.email} data-subject={subject} data-sent={sent} data-fallback={fallback} data-failed={failed}>
+  {fields.map((f) => (
+    <label>
+      <span>{f.label}{f.required ? ' *' : ''}</span>
+      {f.type === 'textarea'
+        ? <textarea name={f.name} rows="6" required={f.required} />
+        : <input name={f.name} type={f.type ?? 'text'} required={f.required} dir={f.dir ?? (f.type === 'email' || f.type === 'tel' ? 'ltr' : undefined)} autocomplete={f.type === 'email' ? 'email' : f.type === 'tel' ? 'tel' : f.name === 'name' ? 'name' : undefined} />}
+    </label>
+  ))}
+  <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" aria-hidden="true" />
+  <button class="btn" type="submit">{submit}</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.form').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ds = form.dataset;
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      if (data.botcheck) return;
+      delete data.botcheck;
+      const labels = [...form.querySelectorAll('label')].map((l) => [l.querySelector('input,textarea')!.getAttribute('name')!, l.querySelector('span')!.textContent!.replace(' *', '')]);
+      const body = labels.map(([n, l]) => `${l}: ${data[n] ?? ''}`).join('\n');
+      if (!ds.key) {
+        status.textContent = ds.fallback!;
+        location.href = `mailto:${ds.email}?subject=${encodeURIComponent(ds.subject!)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      const btn = form.querySelector('button')!;
+      btn.disabled = true;
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: ds.key, subject: ds.subject, from_name: 'Repsology.org', message: body, ...data }),
+        });
+        if (!r.ok) throw new Error();
+        form.reset();
+        status.textContent = ds.sent!;
+      } catch {
+        status.textContent = ds.failed!;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>

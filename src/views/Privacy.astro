@@ -1,0 +1,12 @@
+---
+import { getEntry, render } from 'astro:content';
+import PageShell from './PageShell.astro';
+import { url, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const page = (await getEntry('pages', `${lang}/privacy-policy`)) ?? (await getEntry('pages', 'ar/privacy-policy'));
+const { Content } = page ? await render(page) : { Content: null };
+---
+<PageShell lang={lang} title={page?.data.title ?? 'Privacy policy'} altPath={url(lang === 'ar' ? 'en' : 'ar', '/privacy-policy/')}>
+  <div class="prose">{Content && <Content />}</div>
+</PageShell>

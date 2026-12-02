@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/alexandria';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  image?: string;
+  /** Path of the same page in the other language, if it exists */
+  altPath?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const { lang, title, description, image, altPath, type = 'website', noindex = false } = Astro.props;
+const name = site.name[lang];
+const fullTitle = title ? `${title} | ${name}` : `${name} | ${site.tagline[lang]}`;
+const desc = description || site.tagline[lang];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image || '/media/og-default.png', Astro.site);
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {altPath && <link rel="alternate" hreflang={other} href={new URL(altPath, Astro.site)} />}
+    {altPath && <link rel="alternate" hreflang={lang} href={canonical} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title || name} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#007652" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/media/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title={name} href={lang === 'ar' ? '/rss.xml' : '/en/rss.xml'} />
+    <slot name="head" />
+    {site.gaId && import.meta.env.PROD && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>
+        <script is:inline define:vars={{ id: site.gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', id);
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
+    <Header lang={lang} altPath={altPath} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

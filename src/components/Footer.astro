@@ -1,0 +1,41 @@
+---
+import { site, ui, url, type Lang } from '../i18n';
+import { navCats } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <img src="/media/logo-light.png" alt={site.name[lang]} width="150" height="40" loading="lazy" />
+      <p>{t.footerAbout}</p>
+      <ul class="social">
+        <li><a href={site.social.facebook} rel="noopener" target="_blank">Facebook</a></li>
+        <li><a href={site.social.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href={site.social.instagram} rel="noopener" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+    <nav aria-label={lang === 'ar' ? 'الأقسام' : 'Sections'}>
+      <ul>
+        {navCats().map((c) => <li><a href={url(lang, `/category/${c.slug}/`)}>{c[lang]}</a></li>)}
+        <li><a href={url(lang, '/articles/')}>{t.articles}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={lang === 'ar' ? 'روابط' : 'Links'}>
+      <ul>
+        <li><a href={url(lang, '/about/')}>{t.about}</a></li>
+        <li><a href={url(lang, '/jobs/')}>{t.jobs}</a></li>
+        <li><a href={url(lang, '/share-your-story/')}>{t.share}</a></li>
+        <li><a href={url(lang, '/contact/')}>{t.contact}</a></li>
+        <li><a href={`mailto:${site.email}`} dir="ltr">{site.email}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    <p>© {year} {site.name[lang]}. {t.rights}.</p>
+    <a href={url(lang, '/privacy-policy/')}>{t.privacy}</a>
+  </div>
+</footer>

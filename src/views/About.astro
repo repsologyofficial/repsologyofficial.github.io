@@ -1,0 +1,49 @@
+---
+import PageShell from './PageShell.astro';
+import StoryBand from '../components/StoryBand.astro';
+import { site, url, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const alt = url(ar ? 'en' : 'ar', '/about/');
+---
+{ar ? (
+  <PageShell lang="ar" title="من نحن" intro="ريبسولوجي منصة إعلامية متخصصة في قطاع الرعاية الصحية في مصر والعالم العربي. ننشر قصص الشركات والعاملين في المجال، من المندوب الطبي إلى صاحب القرار." altPath={alt}>
+    <div class="prose">
+      <h2>ماذا ننشر</h2>
+      <ul>
+        <li>قصص شركات الأدوية والمكملات الغذائية والمستحضرات والأجهزة الطبية: كيف بدأت، وكيف تكبر.</li>
+        <li>حوارات مع روّاد الصناعة ومن صنعوا فرقًا في السوق.</li>
+        <li>تغطية المؤتمرات والأحداث والمبادرات في القطاع.</li>
+        <li>دراسات السوق وأخبار الهيئات والمؤسسات الصحية.</li>
+        <li>وظائف متاحة في شركات القطاع.</li>
+      </ul>
+      <h2>لمن نكتب</h2>
+      <p>للعاملين في قطاع الأدوية والرعاية الصحية: المندوبين الطبيين، ومديري المبيعات والتسويق، وفرق التدريب والموارد البشرية، وأصحاب الشركات.</p>
+      <h2>من عائلة Growtwopro</h2>
+      <p>ريبسولوجي جزء من <a href={site.family.growtwopro} rel="noopener" target="_blank">Growtwopro Business Hub</a>، ومعها برامج Growtwopro للتطوير المهني ومؤتمر <a href={site.family.happe} rel="noopener" target="_blank">HAPPE</a> الذي تشارك فيه ريبسولوجي شريكًا إعلاميًا.</p>
+      <h2>تواصل معنا</h2>
+      <p>راسلنا على <a href={`mailto:${site.email}`} dir="ltr">{site.email}</a>، أو من <a href="/contact/">صفحة التواصل</a>.</p>
+    </div>
+  </PageShell>
+) : (
+  <PageShell lang="en" title="About Repsology" intro="Repsology is a media platform for the healthcare industry in Egypt and the Arab world. We tell the stories of companies and the people who work in the field, from the medical rep to the decision maker." altPath={alt}>
+    <div class="prose">
+      <h2>What we publish</h2>
+      <ul>
+        <li>Stories of pharma, supplement, medical product and device companies: how they started and how they grow.</li>
+        <li>Interviews with industry leaders and people who changed the market.</li>
+        <li>Coverage of conferences, events and initiatives across the sector.</li>
+        <li>Market studies and news from health authorities and institutions.</li>
+        <li>Open jobs at companies in the sector.</li>
+      </ul>
+      <h2>Who we write for</h2>
+      <p>People working in pharma and healthcare: medical reps, sales and marketing managers, training and HR teams, and company owners.</p>
+      <h2>Part of the Growtwopro family</h2>
+      <p>Repsology is part of <a href={site.family.growtwopro} rel="noopener" target="_blank">Growtwopro Business Hub</a>, alongside the Growtwopro career programs and the <a href={site.family.happe} rel="noopener" target="_blank">HAPPE</a> conference, where Repsology is the media partner.</p>
+      <h2>Get in touch</h2>
+      <p>Email us at <a href={`mailto:${site.email}`}>{site.email}</a> or use the <a href="/en/contact/">contact page</a>.</p>
+    </div>
+  </PageShell>
+)}
+<StoryBand lang={lang} />

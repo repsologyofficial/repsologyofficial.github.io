@@ -1,0 +1,124 @@
+[
+  {
+    "slug": "events",
+    "ar": "أحداث ومبادرات",
+    "en": "Events & initiatives",
+    "parent": "forum"
+  },
+  {
+    "slug": "development",
+    "ar": "التطوير",
+    "en": "Development",
+    "nav": 3
+  },
+  {
+    "slug": "companies",
+    "ar": "الشركات",
+    "en": "Companies",
+    "nav": 1
+  },
+  {
+    "slug": "veterinary-pharmaceutical",
+    "ar": "الشركات البيطرية",
+    "en": "Veterinary companies",
+    "parent": "companies"
+  },
+  {
+    "slug": "pharmacies-medical-centers",
+    "ar": "الصيدليات والمراكز الطبية",
+    "en": "Pharmacies & medical centres",
+    "parent": "healthcare-sector"
+  },
+  {
+    "slug": "healthcare-sector",
+    "ar": "المؤسسات",
+    "en": "Institutions",
+    "nav": 2
+  },
+  {
+    "slug": "hospitals-and-clinics",
+    "ar": "المستشفيات والعيادات",
+    "en": "Hospitals & clinics",
+    "parent": "healthcare-sector"
+  },
+  {
+    "slug": "forum",
+    "ar": "المنتدى",
+    "en": "Forum",
+    "parent": "business-stories",
+    "nav": 5
+  },
+  {
+    "slug": "business-development",
+    "ar": "تطوير الأعمال",
+    "en": "Business development",
+    "parent": "development"
+  },
+  {
+    "slug": "people-development",
+    "ar": "تطوير الأفراد",
+    "en": "People development",
+    "parent": "development"
+  },
+  {
+    "slug": "market-studies",
+    "ar": "دراسات السوق",
+    "en": "Market studies",
+    "parent": "business-stories",
+    "nav": 6
+  },
+  {
+    "slug": "pioneers",
+    "ar": "روّاد الصناعة",
+    "en": "Industry leaders",
+    "parent": "business-stories",
+    "nav": 4
+  },
+  {
+    "slug": "medical-devices",
+    "ar": "شركات الأجهزة الطبية",
+    "en": "Medical device companies",
+    "parent": "companies"
+  },
+  {
+    "slug": "pharmaceuticals",
+    "ar": "شركات الأدوية",
+    "en": "Pharma companies",
+    "parent": "companies"
+  },
+  {
+    "slug": "cosmeceuticals",
+    "ar": "شركات المستحضرات الطبية",
+    "en": "Medical products companies",
+    "parent": "companies"
+  },
+  {
+    "slug": "nutraceuticals",
+    "ar": "شركات المكملات الغذائية",
+    "en": "Supplement companies",
+    "parent": "companies"
+  },
+  {
+    "slug": "business-stories",
+    "ar": "قصص الأعمال",
+    "en": "Business stories"
+  },
+  {
+    "slug": "edaegypt",
+    "ar": "هيئة الدواء المصرية",
+    "en": "Egyptian Drug Authority",
+    "parent": "healthcare-sector"
+  },
+  {
+    "slug": "nfsaegypt",
+    "ar": "هيئة سلامة الغذاء",
+    "en": "National Food Safety Authority",
+    "parent": "healthcare-sector"
+  },
+  {
+    "slug": "moh",
+    "ar": "وزارة الصحة",
+    "en": "Ministry of Health",
+    "parent": "healthcare-sector"
+  }
+]

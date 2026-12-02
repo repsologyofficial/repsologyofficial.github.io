@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import StoryBand from '../components/StoryBand.astro';
+import { ui, url, site, formatDate, type Lang } from '../i18n';
+import { postsFor, inCategory, cats, catName } from '../lib/content';
+import home from '../data/home.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const posts = await postsFor(lang);
+
+const lead = posts.find((p) => p.data.featured) ?? posts[0];
+const used = new Set([lead?.id]);
+const latest = posts.filter((p) => !used.has(p.id)).slice(0, 4);
+latest.forEach((p) => used.add(p.id));
+
+// Each home section shows a category, without repeating posts already shown above it.
+const sections = home.sections.map((s) => {
+  const list = inCategory(posts, s.category).filter((p) => !used.has(p.id)).slice(0, s.count);
+  list.forEach((p) => used.add(p.id));
+  const subs = cats.filter((c) => c.parent === s.category && inCategory(posts, c.slug).length);
+  return { ...s, list, subs };
+}).filter((s) => s.list.length);
+
+const jobs = (await getCollection('jobs', (j) => j.data.open)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+---
+<Base lang={lang} altPath={url(lang === 'ar' ? 'en' : 'ar', '/')}>
+  <h1 class="visually-hidden">{site.name[lang]}: {site.tagline[lang]}</h1>
+
+  {lead && (
+    <section class="wrap front" aria-label={t.latest}>
+      <PostCard post={lead} lang={lang} variant="lead" eager headingLevel="h2" />
+      <div class="front-side">
+        <h2 class="section-title">{t.latest}</h2>
+        <div class="row-list">
+          {latest.map((p) => <PostCard post={p} lang={lang} variant="row" />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {sections.map((s, i) => (
+    <>
+      <section class={`wrap section section--${s.layout}`}>
+        <div class="section-head">
+          <h2 class="section-title">{catName(s.category, lang)}</h2>
+          <a class="see-all" href={url(lang, `/category/${s.category}/`)}>{t.seeAll}</a>
+        </div>
+        {s.subs.length > 0 && (
+          <ul class="chips">
+            {s.subs.map((c) => <li><a href={url(lang, `/category/${c.slug}/`)}>{c[lang]}</a></li>)}
+          </ul>
+        )}
+        <div class={s.layout === 'list' ? 'text-grid' : 'card-grid'}>
+          {s.list.map((p) => <PostCard post={p} lang={lang} variant={s.layout === 'list' ? 'text' : 'card'} />)}
+        </div>
+      </section>
+      {i === 0 && <StoryBand lang={lang} />}
+    </>
+  ))}
+
+  <section class="wrap family" aria-labelledby="family-title">
+    <h2 id="family-title" class="section-title">{t.family}</h2>
+    <div class="family-grid">
+      <a class="family-item" href={site.family.happe} target="_blank" rel="noopener">
+        <strong>HAPPE 3</strong>
+        <span>{t.happeText}</span>
+        <em>{t.happeCta}</em>
+      </a>
+      <a class="family-item" href={site.family.growtwopro} target="_blank" rel="noopener">
+        <strong>Growtwopro</strong>
+        <span>{t.gtpText}</span>
+        <em>{t.gtpCta}</em>
+      </a>
+    </div>
+    {jobs.length > 0 && (
+      <div class="jobs-mini">
+        <div class="section-head">
+          <h2 class="section-title">{t.openJobs}</h2>
+          <a class="see-all" href={url(lang, '/jobs/')}>{t.seeAll}</a>
+        </div>
+        <ul>
+          {jobs.map((j) => (
+            <li>
+              <a href={`/job/${j.id}/`} lang="ar" dir="rtl">{j.data.title}</a>
+              <span>{[j.data.company, j.data.location].filter(Boolean).join('، ')}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+</Base>

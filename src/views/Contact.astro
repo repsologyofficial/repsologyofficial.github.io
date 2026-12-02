@@ -1,0 +1,28 @@
+---
+import PageShell from './PageShell.astro';
+import Form from '../components/Form.astro';
+import { site, url, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+---
+<PageShell lang={lang} title={ar ? 'تواصل معنا' : 'Contact us'} intro={ar ? 'سؤال، أو ملاحظة على مقال، أو فكرة تحب نكتب عنها؟ راسلنا وسنرد عليك.' : 'A question, a note on an article, or an idea you want us to cover? Send it and we will reply.'} altPath={url(ar ? 'en' : 'ar', '/contact/')}>
+  <div class="contact-grid">
+    <Form lang={lang} subject={ar ? 'رسالة من موقع ريبسولوجي' : 'Message from repsology.org'} submit={ar ? 'أرسل الرسالة' : 'Send message'} sent={ar ? 'وصلتنا رسالتك. سنرد عليك قريبًا.' : 'Message sent. We will get back to you soon.'}
+      fields={[
+        { name: 'name', label: ar ? 'الاسم' : 'Name', required: true },
+        { name: 'email', label: ar ? 'البريد الإلكتروني' : 'Email', type: 'email', required: true },
+        { name: 'phone', label: ar ? 'رقم الموبايل' : 'Phone', type: 'tel' },
+        { name: 'message', label: ar ? 'رسالتك' : 'Message', type: 'textarea', required: true },
+      ]} />
+    <aside class="contact-side">
+      <h2>{ar ? 'أو راسلنا مباشرة' : 'Or reach us directly'}</h2>
+      <p><a href={`mailto:${site.email}`} dir="ltr">{site.email}</a></p>
+      <ul class="social">
+        <li><a href={site.social.facebook} rel="noopener" target="_blank">Facebook</a></li>
+        <li><a href={site.social.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href={site.social.instagram} rel="noopener" target="_blank">Instagram</a></li>
+      </ul>
+    </aside>
+  </div>
+</PageShell>

@@ -1,0 +1,52 @@
+---
+import { ui, url, type Lang } from '../i18n';
+import { navCats } from '../lib/content';
+
+interface Props { lang: Lang; altPath?: string }
+const { lang, altPath } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const here = Astro.url.pathname;
+const links = [
+  ...navCats().map((c) => ({ href: url(lang, `/category/${c.slug}/`), label: c[lang] })),
+  { href: url(lang, '/jobs/'), label: t.jobs },
+];
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={url(lang, '/')} aria-label={lang === 'ar' ? 'ريبسولوجي، الرئيسية' : 'Repsology home'}>
+      <img src="/media/logo.png" alt="" width="150" height="40" />
+    </a>
+
+    <nav class="nav" aria-label={t.menu}>
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={here.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="tools">
+      <a class="icon-btn" href={url(lang, '/search/')} aria-label={t.search}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </a>
+      <a class="lang-switch" href={altPath || url(other, '/')} hreflang={other} lang={other} aria-label={t.otherLang}>{t.otherLangCode}</a>
+      <a class="btn btn-small hide-sm" href={url(lang, '/share-your-story/')}>{t.share}</a>
+      <details class="mobile-menu">
+        <summary aria-label={t.menu}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </summary>
+        <nav class="mobile-panel" aria-label={t.menu}>
+          <ul>
+            <li><a href={url(lang, '/')}>{t.home}</a></li>
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href={url(lang, '/articles/')}>{t.articles}</a></li>
+            <li><a href={url(lang, '/about/')}>{t.about}</a></li>
+            <li><a href={url(lang, '/contact/')}>{t.contact}</a></li>
+          </ul>
+          <a class="btn" href={url(lang, '/share-your-story/')}>{t.share}</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

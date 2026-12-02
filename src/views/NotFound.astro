@@ -1,0 +1,14 @@
+---
+import PageShell from './PageShell.astro';
+import { ui, url, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<PageShell lang={lang} title={t.notFound} intro={t.notFoundText} noindex>
+  <form class="search-inline" action={url(lang, '/search/')} role="search">
+    <input name="q" type="search" placeholder={t.searchPlaceholder} aria-label={t.search} />
+    <button class="btn" type="submit">{t.search}</button>
+  </form>
+  <p><a href={url(lang, '/')}>{t.home}</a></p>
+</PageShell>

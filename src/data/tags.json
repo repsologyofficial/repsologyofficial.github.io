@@ -1,0 +1,314 @@
+[
+  {
+    "name": "action plan",
+    "slug": "action-plan"
+  },
+  {
+    "name": "appraisal",
+    "slug": "appraisal"
+  },
+  {
+    "name": "Best achievers",
+    "slug": "best-achievers"
+  },
+  {
+    "name": "C.V",
+    "slug": "c-v"
+  },
+  {
+    "name": "c.v writing",
+    "slug": "c-v-writing"
+  },
+  {
+    "name": "coaching",
+    "slug": "coaching"
+  },
+  {
+    "name": "communications",
+    "slug": "communications"
+  },
+  {
+    "name": "corona",
+    "slug": "corona"
+  },
+  {
+    "name": "Cosmeceuticals",
+    "slug": "cosmeceuticals"
+  },
+  {
+    "name": "crisis",
+    "slug": "crisis"
+  },
+  {
+    "name": "CSR",
+    "slug": "csr"
+  },
+  {
+    "name": "cv",
+    "slug": "cv"
+  },
+  {
+    "name": "digital marketing",
+    "slug": "digital-marketing"
+  },
+  {
+    "name": "district manager",
+    "slug": "district-manager"
+  },
+  {
+    "name": "First time manager",
+    "slug": "first-time-manager"
+  },
+  {
+    "name": "FLM",
+    "slug": "flm"
+  },
+  {
+    "name": "forecasting",
+    "slug": "forecasting"
+  },
+  {
+    "name": "ftm",
+    "slug": "ftm"
+  },
+  {
+    "name": "growtwopro",
+    "slug": "growtwopro"
+  },
+  {
+    "name": "HAPPE",
+    "slug": "happe"
+  },
+  {
+    "name": "healthy workplace grade",
+    "slug": "healthy-workplace-grade"
+  },
+  {
+    "name": "hr",
+    "slug": "hr"
+  },
+  {
+    "name": "HWG",
+    "slug": "hwg"
+  },
+  {
+    "name": "ims",
+    "slug": "ims"
+  },
+  {
+    "name": "Interview",
+    "slug": "interview"
+  },
+  {
+    "name": "KAM",
+    "slug": "kam"
+  },
+  {
+    "name": "leadership",
+    "slug": "leadership"
+  },
+  {
+    "name": "list",
+    "slug": "list"
+  },
+  {
+    "name": "logo",
+    "slug": "logo"
+  },
+  {
+    "name": "management",
+    "slug": "management"
+  },
+  {
+    "name": "manager",
+    "slug": "manager"
+  },
+  {
+    "name": "managers",
+    "slug": "managers"
+  },
+  {
+    "name": "Marketing",
+    "slug": "marketing"
+  },
+  {
+    "name": "marketing plan",
+    "slug": "marketing-plan"
+  },
+  {
+    "name": "MBA",
+    "slug": "mba"
+  },
+  {
+    "name": "med rep",
+    "slug": "med-rep"
+  },
+  {
+    "name": "medical knowledge",
+    "slug": "medical-knowledge"
+  },
+  {
+    "name": "medical rep",
+    "slug": "medical-rep"
+  },
+  {
+    "name": "Medical rep development",
+    "slug": "medical-rep-development"
+  },
+  {
+    "name": "motivation",
+    "slug": "motivation"
+  },
+  {
+    "name": "Multi Apex",
+    "slug": "multi-apex"
+  },
+  {
+    "name": "news",
+    "slug": "news"
+  },
+  {
+    "name": "PEC",
+    "slug": "pec"
+  },
+  {
+    "name": "pharma market",
+    "slug": "pharma-market"
+  },
+  {
+    "name": "pharmacies list",
+    "slug": "pharmacies-list"
+  },
+  {
+    "name": "presentation",
+    "slug": "presentation"
+  },
+  {
+    "name": "presentation skills",
+    "slug": "presentation-skills"
+  },
+  {
+    "name": "pricing",
+    "slug": "pricing"
+  },
+  {
+    "name": "psychology",
+    "slug": "psychology"
+  },
+  {
+    "name": "psychometric test",
+    "slug": "psychometric-test"
+  },
+  {
+    "name": "repsology academy",
+    "slug": "repsology-academy"
+  },
+  {
+    "name": "salaries",
+    "slug": "salaries"
+  },
+  {
+    "name": "SALES",
+    "slug": "sales"
+  },
+  {
+    "name": "Sales management",
+    "slug": "sales-management"
+  },
+  {
+    "name": "Sales marketing",
+    "slug": "sales-marketing"
+  },
+  {
+    "name": "self development",
+    "slug": "self-development"
+  },
+  {
+    "name": "SELF DEVEOPMENT",
+    "slug": "self-deveopment"
+  },
+  {
+    "name": "Selling skills",
+    "slug": "selling-skills"
+  },
+  {
+    "name": "SMS 2",
+    "slug": "sms-2"
+  },
+  {
+    "name": "soft skills",
+    "slug": "soft-skills"
+  },
+  {
+    "name": "supervisor",
+    "slug": "supervisor"
+  },
+  {
+    "name": "time management",
+    "slug": "time-management"
+  },
+  {
+    "name": "Training",
+    "slug": "training"
+  },
+  {
+    "name": "أخبار العالم",
+    "slug": "أخبار-العالم"
+  },
+  {
+    "name": "ألعاب",
+    "slug": "ألعاب"
+  },
+  {
+    "name": "التدريب",
+    "slug": "التدريب"
+  },
+  {
+    "name": "اللون",
+    "slug": "اللون"
+  },
+  {
+    "name": "المحتوى",
+    "slug": "المحتوى"
+  },
+  {
+    "name": "تقنية",
+    "slug": "تقنية"
+  },
+  {
+    "name": "سياحة و سفر",
+    "slug": "سياحة-و-سفر"
+  },
+  {
+    "name": "صحة و جمال",
+    "slug": "صحة-و-جمال"
+  },
+  {
+    "name": "عن",
+    "slug": "عن"
+  },
+  {
+    "name": "فريق العمل",
+    "slug": "فريق-العمل"
+  },
+  {
+    "name": "كلاسيك",
+    "slug": "كلاسيك"
+  },
+  {
+    "name": "مال و أعمال",
+    "slug": "مال-و-أعمال"
+  },
+  {
+    "name": "مخطط زمني",
+    "slug": "مخطط-زمني"
+  },
+  {
+    "name": "مصر",
+    "slug": "مصر"
+  },
+  {
+    "name": "منوعات",
+    "slug": "منوعات"
+  }
+]

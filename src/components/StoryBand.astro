@@ -1,0 +1,16 @@
+---
+import { ui, url, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section class="story-band">
+  <div class="wrap story-band-inner">
+    <svg class="story-mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8 92 50 18 92Z" /></svg>
+    <div>
+      <h2>{t.storyTitle}</h2>
+      <p>{t.storyText}</p>
+    </div>
+    <a class="btn btn-light" href={url(lang, '/share-your-story/')}>{t.share}</a>
+  </div>
+</section>

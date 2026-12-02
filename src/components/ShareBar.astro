@@ -1,0 +1,29 @@
+---
+import { ui, type Lang } from '../i18n';
+interface Props { lang: Lang; url: string; title: string }
+const { lang, url, title } = Astro.props;
+const t = ui[lang];
+const u = encodeURIComponent(url);
+const text = encodeURIComponent(`${title}\n${url}`);
+---
+<div class="share">
+  <p class="share-label">{t.shareOn}</p>
+  <ul>
+    <li><a href={`https://wa.me/?text=${text}`} target="_blank" rel="noopener">WhatsApp</a></li>
+    <li><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener">Facebook</a></li>
+    <li><button type="button" class="copy-link" data-url={url} data-done={t.copied}>{t.copyLink}</button></li>
+  </ul>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-link').forEach((b) => {
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.url!);
+        b.textContent = b.dataset.done!;
+        setTimeout(() => (b.textContent = label), 2000);
+      } catch {}
+    });
+  });
+</script>

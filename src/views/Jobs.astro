@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import PageShell from './PageShell.astro';
+import { ui, url, formatDate, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+const jobs = (await getCollection('jobs')).sort((a, b) => Number(b.data.open) - Number(a.data.open) || b.data.date.valueOf() - a.data.date.valueOf());
+---
+<PageShell lang={lang} title={ui[lang].jobs} intro={ar ? 'وظائف متاحة في شركات الأدوية والرعاية الصحية.' : 'Open roles at pharma and healthcare companies. Job posts are in Arabic.'} altPath={url(ar ? 'en' : 'ar', '/jobs/')}>
+  {jobs.length === 0 ? <p class="empty">{ar ? 'لا توجد وظائف متاحة الآن.' : 'No open jobs right now.'}</p> : (
+    <ul class="job-list">
+      {jobs.map((j) => (
+        <li class={j.data.open ? '' : 'is-closed'}>
+          <a href={`/job/${j.id}/`} lang="ar" dir="rtl">{j.data.title}</a>
+          <span>{[j.data.company, j.data.location, j.data.type].filter(Boolean).join('، ')}</span>
+          <time datetime={j.data.date.toISOString()}>{formatDate(j.data.date, lang)}</time>
+          {!j.data.open && <span class="badge">{ar ? 'انتهى التقديم' : 'Closed'}</span>}
+        </li>
+      ))}
+    </ul>
+  )}
+</PageShell>

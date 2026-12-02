@@ -1,0 +1,8 @@
+---
+import PostView from '../views/PostView.astro';
+import { allPosts, langOf, slugOf } from '../lib/content';
+export async function getStaticPaths() {
+  return (await allPosts()).filter((p) => langOf(p) === 'ar').map((post) => ({ params: { slug: slugOf(post) }, props: { post } }));
+}
+---
+<PostView post={Astro.props.post} />

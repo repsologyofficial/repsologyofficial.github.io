@@ -1,0 +1,34 @@
+{
+  "sections": [
+    {
+      "category": "pioneers",
+      "layout": "cards",
+      "count": 4
+    },
+    {
+      "category": "companies",
+      "layout": "cards",
+      "count": 4
+    },
+    {
+      "category": "forum",
+      "layout": "list",
+      "count": 6
+    },
+    {
+      "category": "market-studies",
+      "layout": "cards",
+      "count": 4
+    },
+    {
+      "category": "healthcare-sector",
+      "layout": "cards",
+      "count": 4
+    },
+    {
+      "category": "development",
+      "layout": "cards",
+      "count": 4
+    }
+  ]
+}

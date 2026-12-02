@@ -1,0 +1,38 @@
+---
+import { ui, url, formatDate, type Lang } from '../i18n';
+import { catName, langOf, postUrl, type Post } from '../lib/content';
+
+interface Props {
+  post: Post;
+  lang: Lang;
+  variant?: 'lead' | 'card' | 'row' | 'text';
+  eager?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { post, lang, variant = 'card', eager = false, headingLevel = 'h3' } = Astro.props;
+const d = post.data;
+const href = postUrl(post);
+const isArabicOnEnglish = lang === 'en' && langOf(post) === 'ar';
+const H = headingLevel;
+const showImage = variant !== 'text' && d.cover;
+---
+<article class={`post post--${variant}`}>
+  {showImage && (
+    <a class={variant === 'lead' ? 'post-media wedge' : 'post-media'} href={href} tabindex="-1" aria-hidden="true">
+      <img src={d.cover} alt="" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+    </a>
+  )}
+  <div class="post-body">
+    <a class="cat" href={url(lang, `/category/${d.category}/`)}>{catName(d.category, lang)}</a>
+    <H class="post-title" lang={langOf(post)} dir={langOf(post) === 'ar' ? 'rtl' : 'ltr'}>
+      <a href={href}>{d.title}</a>
+    </H>
+    {(variant === 'lead' || variant === 'card') && d.description && (
+      <p class="post-desc" lang={langOf(post)} dir={langOf(post) === 'ar' ? 'rtl' : 'ltr'}>{d.description}</p>
+    )}
+    <p class="meta">
+      <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
+      {isArabicOnEnglish && <span class="badge">{ui.en.inArabic}</span>}
+    </p>
+  </div>
+</article>

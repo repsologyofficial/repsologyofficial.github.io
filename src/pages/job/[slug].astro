@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageShell from '../../views/PageShell.astro';
+import { formatDate } from '../../i18n';
+export async function getStaticPaths() {
+  return (await getCollection('jobs')).map((job) => ({ params: { slug: job.id }, props: { job } }));
+}
+const { job } = Astro.props;
+const d = job.data;
+const { Content } = await render(job);
+const applyHref = d.apply.includes('@') && !d.apply.startsWith('http') ? `mailto:${d.apply}` : d.apply;
+---
+<PageShell lang="ar" title={d.title} intro={[d.company, d.location, d.type].filter(Boolean).join('، ')}>
+  <p class="meta"><time datetime={d.date.toISOString()}>{formatDate(d.date, 'ar')}</time>{!d.open && <span class="badge">انتهى التقديم</span>}</p>
+  <div class="prose"><Content /></div>
+  {d.open && applyHref && <p><a class="btn" href={applyHref} target="_blank" rel="noopener">قدّم الآن</a></p>}
+  <p><a href="/jobs/">كل الوظائف</a></p>
+</PageShell>

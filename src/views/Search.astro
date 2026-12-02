@@ -1,0 +1,19 @@
+---
+import PageShell from './PageShell.astro';
+import { ui, url, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<PageShell lang={lang} title={ui[lang].search} altPath={url(lang === 'ar' ? 'en' : 'ar', '/search/')} noindex>
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <div id="search" data-placeholder={ui[lang].searchPlaceholder}></div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      const el = document.getElementById('search');
+      if (window.PagefindUI) new PagefindUI({ element: '#search', showImages: false, showSubResults: false, translations: { placeholder: el.dataset.placeholder } });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) setTimeout(() => { const i = el.querySelector('input'); if (i) { i.value = q; i.dispatchEvent(new Event('input')); } }, 50);
+    });
+  </script>
+</PageShell>

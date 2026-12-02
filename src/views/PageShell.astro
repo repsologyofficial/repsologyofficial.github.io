@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; title: string; intro?: string; altPath?: string; noindex?: boolean; wide?: boolean }
+const { lang, title, intro, altPath, noindex, wide } = Astro.props;
+---
+<Base lang={lang} title={title} description={intro} altPath={altPath} noindex={noindex}>
+  <div class={wide ? 'wrap page' : 'wrap page page--narrow'}>
+    <header class="page-head">
+      <h1>{title}</h1>
+      {intro && <p class="dek">{intro}</p>}
+    </header>
+    <slot />
+  </div>
+</Base>

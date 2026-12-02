@@ -1,0 +1,17 @@
+---
+import ListView from '../../views/ListView.astro';
+import { url } from '../../i18n';
+import { postsFor } from '../../lib/content';
+import tags from '../../data/tags.json';
+export async function getStaticPaths() {
+  const posts = await postsFor('ar');
+  const used = new Set(posts.flatMap((p) => p.data.tags));
+  const known = tags.filter((t) => used.has(t.name));
+  const extra = [...used].filter((n) => !tags.some((t) => t.name === n)).map((n) => ({ name: n, slug: n }));
+  return [...known, ...extra].map((t) => ({ params: { slug: decodeURIComponent(t.slug) }, props: { name: t.name, slug: t.slug } }));
+}
+const lang = 'ar';
+const { name, slug } = Astro.props;
+const posts = (await postsFor(lang)).filter((p) => p.data.tags.includes(name));
+---
+<ListView lang={lang} title={name} posts={posts} altPath={url(lang === 'ar' ? 'en' : 'ar', `/tag/${slug}/`)} />

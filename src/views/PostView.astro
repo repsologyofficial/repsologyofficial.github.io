@@ -1,0 +1,95 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import ShareBar from '../components/ShareBar.astro';
+import { ui, url, formatDate, readMinutes, site, type Lang } from '../i18n';
+import { allPosts, postsFor, catName, langOf, slugOf, postUrl, familyOf, type Post } from '../lib/content';
+import tagList from '../data/tags.json';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const lang = langOf(post);
+const t = ui[lang];
+const d = post.data;
+const { Content } = await render(post);
+const minutes = readMinutes(post.body ?? '');
+// Old WordPress summaries repeat the first paragraph; only show the summary when it adds something.
+const bodyText = (post.body ?? '').replace(/!\[[^\]]*\]\([^)]*\)|<[^>]+>|[#*_>\[\]]|\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+const showDek = !!d.description && !bodyText.startsWith(d.description.replace(/…$/, '').trim().slice(0, 50));
+
+// The same article in the other language, if it has been written
+const all = await allPosts();
+const twin = all.find((p) => slugOf(p) === slugOf(post) && langOf(p) !== lang);
+
+const pool = (await postsFor(lang)).filter((p) => p.id !== post.id);
+const fam = familyOf(d.category);
+const related = [
+  ...pool.filter((p) => p.data.category === d.category),
+  ...pool.filter((p) => p.data.category !== d.category && fam.includes(p.data.category)),
+  ...pool,
+].filter((p, i, arr) => arr.findIndex((x) => x.id === p.id) === i).slice(0, 3);
+
+const tagSlug = (name: string) => tagList.find((x) => x.name === name)?.slug ?? encodeURIComponent(name);
+const pageUrl = new URL(postUrl(post), Astro.site).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  image: d.cover ? [new URL(d.cover, Astro.site).href] : undefined,
+  inLanguage: lang,
+  author: { '@type': 'Organization', name: d.author || site.name[lang] },
+  publisher: { '@type': 'Organization', name: site.name[lang], logo: { '@type': 'ImageObject', url: new URL('/media/favicon.png', Astro.site).href } },
+  mainEntityOfPage: pageUrl,
+};
+---
+<Base lang={lang} title={d.title} description={d.description} image={d.cover} type="article" altPath={twin ? postUrl(twin) : undefined}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <article class="article" data-pagefind-body>
+    <header class="wrap article-head">
+      <span data-pagefind-ignore>
+      <a class="cat" href={url(lang, `/category/${d.category}/`)}>{catName(d.category, lang)}</a></span>
+      <h1>{d.title}</h1>
+      {showDek && <p class="dek">{d.description}</p>}
+      <p class="meta" data-pagefind-ignore>
+        <span>{d.author || t.by}</span>
+        <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
+        <span>{t.readTime(minutes)}</span>
+        {twin && <a href={postUrl(twin)} hreflang={langOf(twin)}>{langOf(twin) === 'en' ? 'Read in English' : 'اقرأ بالعربية'}</a>}
+      </p>
+    </header>
+
+    {d.cover && (
+      <figure class="wrap article-cover">
+        <div class="wedge wedge--wide"><img src={d.cover} alt={d.coverAlt} fetchpriority="high" /></div>
+      </figure>
+    )}
+
+    <div class="wrap article-layout">
+      <div class="prose">
+        <Content />
+      </div>
+      <aside class="article-aside" data-pagefind-ignore>
+        <ShareBar lang={lang} url={pageUrl} title={d.title} />
+      </aside>
+    </div>
+
+    {d.tags.length > 0 && (
+      <div class="wrap tags" data-pagefind-ignore>
+        <h2 class="visually-hidden">{t.tags}</h2>
+        <ul>{d.tags.map((tag) => <li><a href={url(lang, `/tag/${tagSlug(tag)}/`)}>{tag}</a></li>)}</ul>
+      </div>
+    )}
+  </article>
+
+  {related.length > 0 && (
+    <section class="wrap section related">
+      <h2 class="section-title">{t.related}</h2>
+      <div class="card-grid">{related.map((p) => <PostCard post={p} lang={lang} />)}</div>
+    </section>
+  )}
+</Base>

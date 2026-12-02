@@ -1,0 +1,19 @@
+---
+import PageShell from './PageShell.astro';
+import Form from '../components/Form.astro';
+import { url, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+---
+<PageShell lang={lang} title={ar ? 'شارك قصة شركتك' : 'Share your story'} intro={ar ? 'نكتب عن الشركات التي تبني قطاع الرعاية الصحية: البداية، والتحديات، وما تعلمته الفرق في الطريق. احكِ لنا باختصار، وفريق التحرير سيتواصل معك.' : 'We write about the companies building healthcare: how they started, what got hard, and what their teams learned. Give us the short version and our editors will get in touch.'} altPath={url(ar ? 'en' : 'ar', '/share-your-story/')}>
+  <Form lang={lang} subject={ar ? 'قصة شركة جديدة لريبسولوجي' : 'New company story for Repsology'} submit={ar ? 'أرسل القصة' : 'Send your story'} sent={ar ? 'وصلتنا قصتك. سيتواصل معك فريق التحرير.' : 'Story received. Our editors will contact you.'}
+    fields={[
+      { name: 'company', label: ar ? 'اسم الشركة' : 'Company', required: true },
+      { name: 'name', label: ar ? 'اسمك' : 'Your name', required: true },
+      { name: 'role', label: ar ? 'منصبك' : 'Your role' },
+      { name: 'phone', label: ar ? 'رقم الموبايل أو واتساب' : 'Phone or WhatsApp', type: 'tel', required: true },
+      { name: 'email', label: ar ? 'البريد الإلكتروني' : 'Email', type: 'email' },
+      { name: 'story', label: ar ? 'القصة باختصار' : 'The story in short', type: 'textarea', required: true },
+    ]} />
+</PageShell>

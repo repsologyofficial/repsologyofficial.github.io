@@ -1,0 +1,8 @@
+---
+import ListView from '../../views/ListView.astro';
+import { ui, url } from '../../i18n';
+import { postsFor } from '../../lib/content';
+const lang = 'ar';
+const posts = await postsFor(lang);
+---
+<ListView lang={lang} title={ui[lang].articles} posts={posts} altPath={url(lang === 'ar' ? 'en' : 'ar', '/articles/')} />
