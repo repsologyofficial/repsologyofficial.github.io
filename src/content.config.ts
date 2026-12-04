@@ -18,6 +18,10 @@ const posts = defineCollection({
     coverAlt: z.string().default(''),
     author: z.string().optional(),
     featured: z.boolean().default(false),
+    /** Show a download button on the article */
+    download: z.boolean().default(false),
+    /** Optional file to download instead of a PDF of the article */
+    file: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

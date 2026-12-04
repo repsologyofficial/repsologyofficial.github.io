@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && npx pagefind --site dist",
+    "build": "astro build && npx pagefind --site dist && node scripts/pdf.mjs",
     "preview": "astro preview"
   },
   "keywords": [],
@@ -22,6 +22,7 @@
   "type": "module",
   "devDependencies": {
     "pagefind": "^1.6.0",
+    "playwright-core": "^1.65.2",
     "turndown-plugin-gfm": "^1.0.2"
   }
 }

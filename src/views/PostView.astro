@@ -33,6 +33,11 @@ const related = [
 const tagSlug = (name: string) => tagList.find((x) => x.name === name)?.slug ?? encodeURIComponent(name);
 const pageUrl = new URL(postUrl(post), Astro.site).href;
 
+// Download button: the attached file if there is one, otherwise a PDF of the article made at build time
+const downloadHref = !d.download ? null : d.file || `/downloads/${lang === 'en' ? 'en/' : ''}${slugOf(post)}.pdf`;
+const downloadLabel = d.file ? t.downloadFile : t.downloadPdf;
+const downloadName = d.file ? undefined : `repsology-${slugOf(post)}.pdf`;
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'NewsArticle',
@@ -51,6 +56,7 @@ const schema = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
   <article class="article" data-pagefind-body>
     <header class="wrap article-head">
+      <div class="print-brand" aria-hidden="true"><img src="/media/logo.png" alt="" width="150" height="40" /><span dir="ltr">repsology.org</span></div>
       <span data-pagefind-ignore>
       <a class="cat" href={url(lang, `/category/${d.category}/`)}>{catName(d.category, lang)}</a></span>
       <h1>{d.title}</h1>
@@ -61,6 +67,14 @@ const schema = {
         <span>{t.readTime(minutes)}</span>
         {twin && <a href={postUrl(twin)} hreflang={langOf(twin)}>{langOf(twin) === 'en' ? 'Read in English' : 'اقرأ بالعربية'}</a>}
       </p>
+      {downloadHref && (
+        <p class="download-row" data-pagefind-ignore>
+          <a class="btn btn-small btn-download" href={downloadHref} download={downloadName}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {downloadLabel}
+          </a>
+        </p>
+      )}
     </header>
 
     {d.cover && (

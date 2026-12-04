@@ -73,6 +73,8 @@ content:
       - { name: tags, label: "الوسوم", type: string, list: true }
       - { name: cover, label: "صورة الغلاف", type: image }
       - { name: coverAlt, label: "وصف الصورة", type: string }
+      - { name: download, label: "زرار تحميل", type: boolean, description: "لو متعلّم، هيظهر زرار تحميل في صفحة المقال. من غير ملف مرفق، الزرار بيحمّل المقال نفسه PDF." }
+      - { name: file, label: "ملف مرفق للتحميل (اختياري)", type: file, description: "زي تقرير PDF. لو رفعته، زرار التحميل هيحمّل الملف ده بدل PDF المقال." }
       - { name: featured, label: "مقال رئيسي", type: boolean, description: "يظهر في أول الصفحة الرئيسية" }
       - { name: draft, label: "مسودة", type: boolean, description: "لو متعلّم، المقال مش هيظهر على الموقع" }
       - { name: body, label: "المقال", type: rich-text }
@@ -145,6 +147,8 @@ content:
       - { name: tags, label: "Tags", type: string, list: true }
       - { name: cover, label: "Cover image", type: image }
       - { name: coverAlt, label: "Image description", type: string }
+      - { name: download, label: "Download button", type: boolean, description: "Ticked = a download button shows on the article. With no file attached, it downloads the article itself as a PDF." }
+      - { name: file, label: "File to download (optional)", type: file, description: "For example a PDF report. If attached, the button downloads this file instead of the article PDF." }
       - { name: featured, label: "Lead story", type: boolean, description: "Shown first on the home page" }
       - { name: draft, label: "Draft", type: boolean, description: "Ticked = hidden from the site" }
       - { name: body, label: "Article", type: rich-text }
