@@ -2,6 +2,8 @@
 
 موقع ريبسولوجي: موقع static خفيف، مبني بـ [Astro](https://astro.build) ومستضاف على GitHub Pages.
 
+**للـ Tech lead:** خطوات تشغيل الموقع على repsology.org في [DEPLOY.md](DEPLOY.md).
+
 ## إضافة مقال جديد (من غير كود)
 
 1. ادخل على [app.pagescms.org](https://app.pagescms.org) بحساب GitHub، واختار الريبو ده.
