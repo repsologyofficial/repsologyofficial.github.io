@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import LibraryCard from '../components/LibraryCard.astro';
+import { ui, url, type Lang } from '../i18n';
+import { libraryItems, libTopics, topicUrl, topicName } from '../lib/library';
+
+interface Props { lang: Lang; topic?: string }
+const { lang, topic } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const all = await libraryItems();
+const items = topic ? all.filter((i) => i.data.topic === topic) : all;
+const used = libTopics.filter((tp) => all.some((i) => i.data.topic === tp.slug));
+const title = topic ? `${t.library}: ${topicName(topic, lang)}` : t.library;
+---
+<Base lang={lang} title={title} description={t.libraryIntro} altPath={topic ? url(other, `/library/topic/${topic}/`) : url(other, '/library/')}>
+  <header class="wrap list-head">
+    <h1>{topic ? topicName(topic, lang) : t.library}</h1>
+    <p>{t.libraryIntro}</p>
+    {used.length > 0 && (
+      <ul class="chips">
+        <li><a href={url(lang, '/library/')} aria-current={!topic ? 'page' : undefined}>{t.allTopics}</a></li>
+        {used.map((tp) => <li><a href={topicUrl(lang, tp.slug)} aria-current={tp.slug === topic ? 'page' : undefined}>{tp[lang]}</a></li>)}
+      </ul>
+    )}
+  </header>
+  <section class="wrap list-body">
+    {items.length === 0
+      ? <p class="empty">{t.libraryEmpty}</p>
+      : <div class="lib-grid">{items.map((i) => <LibraryCard item={i} lang={lang} headingLevel="h2" />)}</div>}
+  </section>
+</Base>

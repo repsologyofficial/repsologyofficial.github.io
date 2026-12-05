@@ -1,13 +1,13 @@
 ---
 import { ui, type Lang } from '../i18n';
-interface Props { lang: Lang; url: string; title: string }
-const { lang, url, title } = Astro.props;
+interface Props { lang: Lang; url: string; title: string; label?: string }
+const { lang, url, title, label } = Astro.props;
 const t = ui[lang];
 const u = encodeURIComponent(url);
 const text = encodeURIComponent(`${title}\n${url}`);
 ---
 <div class="share">
-  <p class="share-label">{t.shareOn}</p>
+  <p class="share-label">{label ?? t.shareOn}</p>
   <ul>
     <li><a href={`https://wa.me/?text=${text}`} target="_blank" rel="noopener">WhatsApp</a></li>
     <li><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener">LinkedIn</a></li>

@@ -39,6 +39,22 @@ const jobs = defineCollection({
   }),
 });
 
+const library = defineCollection({
+  // Files people can download (E-books, reports, guides). The file name is the URL slug.
+  loader: glob({ base: './src/content/library', pattern: '**/*.md', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
+  schema: z.object({
+    title: z.string(),
+    slug: z.string().optional(),
+    description: z.string().default(''),
+    date: z.coerce.date(),
+    topic: z.string(),
+    fileLang: z.enum(['ar', 'en']).default('ar'),
+    file: z.string(),
+    cover: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
 const pages = defineCollection({
   loader: glob({ base: './src/content/pages', pattern: '**/*.md' }),
   schema: z.object({
@@ -47,4 +63,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, jobs, pages };
+export const collections = { posts, jobs, library, pages };

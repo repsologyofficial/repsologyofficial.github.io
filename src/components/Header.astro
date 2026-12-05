@@ -9,6 +9,7 @@ const other: Lang = lang === 'ar' ? 'en' : 'ar';
 const here = Astro.url.pathname;
 const links = [
   ...navCats().map((c) => ({ href: url(lang, `/category/${c.slug}/`), label: c[lang] })),
+  { href: url(lang, '/library/'), label: t.library },
   { href: url(lang, '/jobs/'), label: t.jobs },
 ];
 ---

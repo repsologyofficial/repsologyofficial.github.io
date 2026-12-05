@@ -1,0 +1,56 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ShareBar from '../components/ShareBar.astro';
+import LibraryCard from '../components/LibraryCard.astro';
+import { ui, url, formatDate, type Lang } from '../i18n';
+import { libraryItems, topicUrl, topicName, fileInfo, itemUrl, type Item } from '../lib/library';
+
+interface Props { item: Item; lang: Lang }
+const { item, lang } = Astro.props;
+const t = ui[lang];
+const d = item.data;
+const { Content } = await render(item);
+const { ext, size } = fileInfo(d.file);
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const pageUrl = new URL(itemUrl(lang, item), Astro.site).href;
+const more = (await libraryItems()).filter((i) => i.id !== item.id).sort((a, b) => Number(b.data.topic === d.topic) - Number(a.data.topic === d.topic)).slice(0, 3);
+---
+<Base lang={lang} title={d.title} description={d.description} image={d.cover} altPath={url(other, `/library/${item.id}/`)}>
+  <article class="wrap lib-item" data-pagefind-body>
+    <div class="lib-item-cover">
+      <div class="lib-cover lib-cover--big">
+        {d.cover
+          ? <img src={d.cover} alt={d.title} />
+          : <span class="lib-cover-text" lang={d.fileLang} dir={d.fileLang === 'ar' ? 'rtl' : 'ltr'}>{d.title}</span>}
+      </div>
+    </div>
+    <div class="lib-item-body">
+      <p data-pagefind-ignore><a class="cat" href={topicUrl(lang, d.topic)}>{topicName(d.topic, lang)}</a></p>
+      <h1 lang={d.fileLang} dir={d.fileLang === 'ar' ? 'rtl' : 'ltr'}>{d.title}</h1>
+      {d.description && <p class="dek" lang={d.fileLang} dir={d.fileLang === 'ar' ? 'rtl' : 'ltr'}>{d.description}</p>}
+      <p class="meta" data-pagefind-ignore>
+        <span>{t.fileIn(d.fileLang)}</span>
+        {ext && <span dir="ltr">{ext}{size && ` ${size}`}</span>}
+        <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
+      </p>
+      <p data-pagefind-ignore>
+        <a class="btn btn-download" href={d.file} download>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {t.download}
+        </a>
+      </p>
+      <div class="prose"><Content /></div>
+      <div data-pagefind-ignore><ShareBar lang={lang} url={pageUrl} title={d.title} label={lang === 'ar' ? 'شارك الملف' : 'Share this file'} /></div>
+    </div>
+  </article>
+  {more.length > 0 && (
+    <section class="wrap section related">
+      <div class="section-head">
+        <h2 class="section-title">{t.fromLibrary}</h2>
+        <a class="see-all" href={url(lang, '/library/')}>{t.seeAll}</a>
+      </div>
+      <div class="lib-grid">{more.map((i) => <LibraryCard item={i} lang={lang} />)}</div>
+    </section>
+  )}
+</Base>

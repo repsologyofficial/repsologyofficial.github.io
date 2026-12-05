@@ -153,6 +153,44 @@ content:
       - { name: draft, label: "Draft", type: boolean, description: "Ticked = hidden from the site" }
       - { name: body, label: "Article", type: rich-text }
 
+  - name: library
+    label: "المكتبة (ملفات للتحميل)"
+    type: collection
+    path: src/content/library
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, topic, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: "اسم الملف", type: string, required: true }
+      - { name: slug, label: "الرابط", type: string, required: true, description: "حروف إنجليزي صغيرة وشرطات بس، مثلًا kam-ebook" }
+      - { name: description, label: "وصف قصير", type: text, description: "سطرين بيقولوا الملف فيه إيه وهيفيد مين" }
+      - { name: file, label: "الملف", type: file, required: true, description: "PDF أو أي ملف" }
+      - { name: cover, label: "صورة الغلاف (اختياري)", type: image, description: "لو مفيش، الموقع بيعمل غلاف أخضر عليه اسم الملف" }
+      - name: topic
+        label: "المسار"
+        type: select
+        required: true
+        options:
+          values:
+            - { value: "sales-management", label: "إدارة المبيعات" }
+            - { value: "sales-skills", label: "مهارات البيع" }
+            - { value: "key-account-management", label: "Key Account Management" }
+            - { value: "marketing", label: "التسويق" }
+            - { value: "business-core-skills", label: "Business Core Skills" }
+            - { value: "learning-development", label: "التدريب والتطوير (L&D)" }
+      - name: fileLang
+        label: "لغة الملف"
+        type: select
+        default: ar
+        options:
+          values:
+            - { value: ar, label: "عربي" }
+            - { value: en, label: "English" }
+      - { name: date, label: "تاريخ النشر", type: date, required: true }
+      - { name: draft, label: "مسودة", type: boolean, description: "لو متعلّم، الملف مش هيظهر على الموقع" }
+      - { name: body, label: "تفاصيل الملف (اختياري)", type: rich-text }
+
   - name: jobs
     label: "الوظائف"
     type: collection

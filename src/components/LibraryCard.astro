@@ -1,0 +1,29 @@
+---
+import { ui, type Lang } from '../i18n';
+import { itemUrl, topicUrl, topicName, fileInfo, type Item } from '../lib/library';
+
+interface Props { item: Item; lang: Lang; headingLevel?: 'h2' | 'h3' }
+const { item, lang, headingLevel = 'h3' } = Astro.props;
+const t = ui[lang];
+const d = item.data;
+const href = itemUrl(lang, item);
+const { ext, size } = fileInfo(d.file);
+const H = headingLevel;
+---
+<article class="lib-card">
+  <a class="lib-cover" href={href} tabindex="-1" aria-hidden="true">
+    {d.cover
+      ? <img src={d.cover} alt="" loading="lazy" decoding="async" />
+      : <span class="lib-cover-text" lang={d.fileLang} dir={d.fileLang === 'ar' ? 'rtl' : 'ltr'}>{d.title}</span>}
+  </a>
+  <div class="lib-body">
+    <a class="cat" href={topicUrl(lang, d.topic)}>{topicName(d.topic, lang)}</a>
+    <H class="lib-title" lang={d.fileLang} dir={d.fileLang === 'ar' ? 'rtl' : 'ltr'}><a href={href}>{d.title}</a></H>
+    {d.description && <p class="post-desc" lang={d.fileLang} dir={d.fileLang === 'ar' ? 'rtl' : 'ltr'}>{d.description}</p>}
+    <p class="meta"><span>{t.fileIn(d.fileLang)}</span>{ext && <span dir="ltr">{ext}{size && ` ${size}`}</span>}</p>
+    <a class="btn btn-small btn-download" href={d.file} download>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      {t.download}
+    </a>
+  </div>
+</article>

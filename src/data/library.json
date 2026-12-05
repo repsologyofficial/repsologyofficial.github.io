@@ -1,0 +1,8 @@
+[
+  { "slug": "sales-management", "ar": "إدارة المبيعات", "en": "Sales Management" },
+  { "slug": "sales-skills", "ar": "مهارات البيع", "en": "Sales Skills" },
+  { "slug": "key-account-management", "ar": "Key Account Management", "en": "Key Account Management" },
+  { "slug": "marketing", "ar": "التسويق", "en": "Marketing" },
+  { "slug": "business-core-skills", "ar": "Business Core Skills", "en": "Business Core Skills" },
+  { "slug": "learning-development", "ar": "التدريب والتطوير (L&D)", "en": "Learning & Development" }
+]
