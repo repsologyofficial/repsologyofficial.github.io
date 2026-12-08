@@ -1,0 +1,16 @@
+---
+import LibraryView from '../../../../../views/LibraryView.astro';
+import { libraryItems, libTopics } from '../../../../../lib/library';
+import { LANGS, langParam, paginate, PAGE_SIZE } from '../../../../../lib/routes';
+// /library/topic/<topic>/ for every topic (even empty ones, so menu links never break), in both languages
+export async function getStaticPaths() {
+  const items = await libraryItems();
+  return LANGS.flatMap((lang) => libTopics.flatMap((t) =>
+    paginate(items.filter((i) => i.data.topic === t.slug), PAGE_SIZE.library).map((p) => ({
+      params: { lang: langParam(lang), topic: t.slug, page: p.param },
+      props: { lang, topic: t.slug, items: p.items, page: p.page },
+    }))));
+}
+const { lang, topic, items, page } = Astro.props;
+---
+<LibraryView lang={lang} topic={topic} items={items} page={page} />

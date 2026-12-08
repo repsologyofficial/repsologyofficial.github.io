@@ -1,0 +1,28 @@
+---
+import ListView from '../../../../views/ListView.astro';
+import { url, type Lang } from '../../../../i18n';
+import { cats, postsFor, inCategory } from '../../../../lib/content';
+import { LANGS, langParam, paginate, PAGE_SIZE } from '../../../../lib/routes';
+// /category/<slug>/ and /category/<slug>/page/2/ … (the old WordPress paths) in both languages
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of LANGS) {
+    const all = await postsFor(lang);
+    for (const cat of cats) {
+      for (const p of paginate(inCategory(all, cat.slug), PAGE_SIZE.articles)) {
+        out.push({ params: { lang: langParam(lang), slug: cat.slug, page: p.param }, props: { lang, cat, items: p.items, page: p.page } });
+      }
+    }
+  }
+  return out;
+}
+const { lang, cat, items, page } = Astro.props;
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const all = await postsFor(lang);
+const top = cats.find((c) => c.slug === cat.parent) ?? cat;
+const subs = cats.filter((c) => c.parent === top.slug);
+const chips = subs.length
+  ? [top, ...subs].filter((c) => inCategory(all, c.slug).length).map((c) => ({ href: url(lang, `/category/${c.slug}/`), label: c[lang], current: c.slug === cat.slug }))
+  : [];
+---
+<ListView lang={lang} title={cat[lang]} posts={items} page={page} chips={chips} base={url(lang, `/category/${cat.slug}/`)} altPath={url(other, `/category/${cat.slug}/`)} />

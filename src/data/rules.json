@@ -1,0 +1,10 @@
+{
+  "_about": "Content rules shared by the build (src/content.config.ts, scripts/check-media.mjs) and the Pages CMS editor (scripts/cms-config.mjs writes .pages.yml). Change them here only.",
+  "slugPattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+  "librarySlugPattern": "^(?=.*[a-z])[a-z0-9]+(?:-[a-z0-9]+)*$",
+  "titleMax": 200,
+  "descriptionMax": 400,
+  "altMax": 300,
+  "images": { "extensions": ["webp", "jpg", "jpeg", "png", "gif", "svg", "avif"], "maxMB": 5 },
+  "documents": { "extensions": ["pdf", "docx", "pptx", "xlsx", "zip"], "maxMB": 25 }
+}

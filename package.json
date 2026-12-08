@@ -1,12 +1,12 @@
 {
-  "name": "rep",
+  "name": "repsology",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Repsology.org website",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && npx pagefind --site dist && node scripts/pdf.mjs",
-    "preview": "astro preview"
+    "build": "node scripts/check-media.mjs && astro build && npx pagefind --site dist && node scripts/images.mjs && node scripts/pdf.mjs",
+    "preview": "astro preview",
+    "cms-config": "node scripts/cms-config.mjs"
   },
   "keywords": [],
   "author": "",
@@ -17,12 +17,11 @@
     "@fontsource-variable/alexandria": "^5.3.0",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
     "astro": "^7.4.14",
-    "turndown": "^7.2.5"
+    "sharp": "^0.35.6"
   },
   "type": "module",
   "devDependencies": {
     "pagefind": "^1.6.0",
-    "playwright-core": "^1.65.2",
-    "turndown-plugin-gfm": "^1.0.2"
+    "playwright-core": "^1.65.2"
   }
 }

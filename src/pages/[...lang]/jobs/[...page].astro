@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import Jobs from '../../../views/Jobs.astro';
+import { LANGS, langParam, paginate, PAGE_SIZE } from '../../../lib/routes';
+// /jobs/, /jobs/page/2/ … in both languages (job posts themselves are Arabic, at /job/<slug>/)
+export async function getStaticPaths() {
+  const jobs = (await getCollection('jobs')).sort((a, b) => Number(b.data.open) - Number(a.data.open) || b.data.date.valueOf() - a.data.date.valueOf());
+  return LANGS.flatMap((lang) => paginate(jobs, PAGE_SIZE.jobs).map((p) => ({ params: { lang: langParam(lang), page: p.param }, props: { lang, jobs: p.items, page: p.page } })));
+}
+const { lang, jobs, page } = Astro.props;
+---
+<Jobs lang={lang} jobs={jobs} page={page} />

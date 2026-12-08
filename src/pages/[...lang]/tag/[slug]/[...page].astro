@@ -1,0 +1,27 @@
+---
+import ListView from '../../../../views/ListView.astro';
+import { url, type Lang } from '../../../../i18n';
+import { postsFor } from '../../../../lib/content';
+import { LANGS, langParam, paginate, PAGE_SIZE } from '../../../../lib/routes';
+import tags from '../../../../data/tags.json';
+// /tag/<slug>/ (the old WordPress paths) for every tag that has posts, in both languages
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of LANGS) {
+    const posts = await postsFor(lang);
+    const used = new Set(posts.flatMap((p) => p.data.tags));
+    const known = tags.filter((t) => used.has(t.name));
+    const extra = [...used].filter((n) => !tags.some((t) => t.name === n)).map((n) => ({ name: n, slug: n }));
+    for (const t of [...known, ...extra]) {
+      const list = posts.filter((p) => p.data.tags.includes(t.name));
+      for (const p of paginate(list, PAGE_SIZE.articles)) {
+        out.push({ params: { lang: langParam(lang), slug: decodeURIComponent(t.slug), page: p.param }, props: { lang, name: t.name, slug: t.slug, items: p.items, page: p.page } });
+      }
+    }
+  }
+  return out;
+}
+const { lang, name, slug, items, page } = Astro.props;
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+---
+<ListView lang={lang} title={name} posts={items} page={page} base={url(lang, `/tag/${slug}/`)} altPath={url(other, `/tag/${slug}/`)} />

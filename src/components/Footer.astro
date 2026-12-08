@@ -37,6 +37,9 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap footer-base">
     <p>© {year} {site.name[lang]}. {t.rights}.</p>
-    <a href={url(lang, '/privacy-policy/')}>{t.privacy}</a>
+    <span class="footer-links">
+      <a href={url(lang, '/privacy-policy/')}>{t.privacy}</a>
+      <button type="button" class="link-btn" data-privacy-settings>{lang === 'ar' ? 'إعدادات الخصوصية' : 'Privacy settings'}</button>
+    </span>
   </div>
 </footer>

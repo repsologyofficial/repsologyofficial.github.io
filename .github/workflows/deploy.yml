@@ -19,6 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Article PDFs and image sizes are reused between builds when the page didn't change,
+      # so a build only renders what's new instead of every PDF again.
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: build-cache-${{ github.run_id }}
+          restore-keys: build-cache-
       - uses: withastro/action@v6
 
   deploy:

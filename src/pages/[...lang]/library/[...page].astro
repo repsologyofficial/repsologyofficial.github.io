@@ -1,0 +1,12 @@
+---
+import LibraryView from '../../../views/LibraryView.astro';
+import { libraryItems } from '../../../lib/library';
+import { LANGS, langParam, paginate, PAGE_SIZE } from '../../../lib/routes';
+// /library/, /library/page/2/ … in both languages
+export async function getStaticPaths() {
+  const items = await libraryItems();
+  return LANGS.flatMap((lang) => paginate(items, PAGE_SIZE.library).map((p) => ({ params: { lang: langParam(lang), page: p.param }, props: { lang, items: p.items, page: p.page } })));
+}
+const { lang, items, page } = Astro.props;
+---
+<LibraryView lang={lang} items={items} page={page} />

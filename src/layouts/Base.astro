@@ -5,6 +5,7 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { site, type Lang } from '../i18n';
 
 interface Props {
@@ -49,17 +50,6 @@ const other: Lang = lang === 'ar' ? 'en' : 'ar';
     <link rel="icon" href="/media/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title={name} href={lang === 'ar' ? '/rss.xml' : '/en/rss.xml'} />
     <slot name="head" />
-    {site.gaId && import.meta.env.PROD && (
-      <>
-        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>
-        <script is:inline define:vars={{ id: site.gaId }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() { dataLayer.push(arguments); }
-          gtag('js', new Date());
-          gtag('config', id);
-        </script>
-      </>
-    )}
   </head>
   <body>
     <a class="skip" href="#main">{lang === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
@@ -68,5 +58,6 @@ const other: Lang = lang === 'ar' ? 'en' : 'ar';
       <slot />
     </main>
     <Footer lang={lang} />
+    <ConsentBanner lang={lang} />
   </body>
 </html>

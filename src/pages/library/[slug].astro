@@ -1,8 +1,0 @@
----
-import LibraryItem from '../../views/LibraryItem.astro';
-import { libraryItems } from '../../lib/library';
-export async function getStaticPaths() {
-  return (await libraryItems()).map((item) => ({ params: { slug: item.id }, props: { item } }));
-}
----
-<LibraryItem item={Astro.props.item} lang="ar" />

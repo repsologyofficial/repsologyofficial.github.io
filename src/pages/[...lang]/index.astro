@@ -1,0 +1,6 @@
+---
+import Home from '../../views/Home.astro';
+import { perLang } from '../../lib/routes';
+export const getStaticPaths = perLang;
+---
+<Home lang={Astro.props.lang} />

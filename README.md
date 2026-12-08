@@ -23,19 +23,24 @@
 3. صورة الغلاف اختيارية. لو مفيش صورة، الموقع بيعمل غلاف أخضر عليه اسم الملف.
 4. اضغط **Save**، والملف هيظهر في صفحة المكتبة وفي الرئيسية.
 
-المسارات موجودة في `src/data/library.json`. بعد أي تعديل فيها شغّل `node scripts/cms-config.mjs`.
+المسارات موجودة في `src/data/library.json`. بعد أي تعديل فيها شغّل `npm run cms-config`.
+
+الملفات المسموحة: PDF وWord وPowerPoint وExcel وZIP، بحد أقصى 25 ميجا. الصور: WebP أو JPG أو PNG، بحد أقصى 5 ميجا.
 
 ## الأقسام
 
-الأقسام موجودة في `src/data/categories.json`. بعد أي تعديل فيها شغّل `node scripts/cms-config.mjs` عشان لوحة التحكم تتحدّث.
+الأقسام موجودة في `src/data/categories.json`. بعد أي تعديل فيها شغّل `npm run cms-config` عشان لوحة التحكم تتحدّث.
 
 ## للمطوّرين
 
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # يبني الموقع في dist/ ومعاه فهرس البحث
+npm run build    # يبني الموقع في dist/ ومعاه فهرس البحث وPDF المقالات
 ```
+
+- قواعد المحتوى (شكل الرابط، الطول، أنواع وأحجام الملفات) في `src/data/rules.json`، ولوحة التحكم والبناء بيقروا نفس الملف. بعد أي تعديل فيه شغّل `npm run cms-config`.
+- لوحة التحكم بترفض الصور فوق 5 ميجا والملفات فوق 25 ميجا، والبناء بيقف لو فيه ملف غلط ويقول اسمه.
 
 - المقالات: `src/content/posts/ar` و `src/content/posts/en` (ملف Markdown لكل مقال، واسم الملف هو الرابط).
 - الصور: `public/media`.

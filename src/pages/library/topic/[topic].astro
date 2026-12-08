@@ -1,8 +1,0 @@
----
-import LibraryView from '../../../views/LibraryView.astro';
-import { libTopics } from '../../../lib/library';
-export function getStaticPaths() {
-  return libTopics.map((t) => ({ params: { topic: t.slug } }));
-}
----
-<LibraryView lang="ar" topic={Astro.params.topic} />

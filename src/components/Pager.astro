@@ -1,0 +1,21 @@
+---
+import { pageHref, type PageInfo } from '../lib/routes';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; base: string; page: PageInfo }
+const { lang, base, page } = Astro.props;
+const ar = lang === 'ar';
+const nums = Array.from({ length: page.total }, (_, i) => i + 1);
+---
+{page.total > 1 && (
+  <nav class="pager" aria-label={ar ? 'الصفحات' : 'Pages'}>
+    {page.number > 1 && <a href={pageHref(base, page.number - 1)} rel="prev">{ar ? 'السابق' : 'Previous'}</a>}
+    <ol>
+      {nums.map((n) => (
+        <li>{n === page.number
+          ? <span aria-current="page">{n}</span>
+          : <a href={pageHref(base, n)} aria-label={(ar ? 'صفحة ' : 'Page ') + n}>{n}</a>}</li>
+      ))}
+    </ol>
+    {page.number < page.total && <a href={pageHref(base, page.number + 1)} rel="next">{ar ? 'التالي' : 'Next'}</a>}
+  </nav>
+)}

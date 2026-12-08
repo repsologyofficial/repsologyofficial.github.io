@@ -5,6 +5,7 @@ import PostCard from '../components/PostCard.astro';
 import ShareBar from '../components/ShareBar.astro';
 import { ui, url, formatDate, readMinutes, site, type Lang } from '../i18n';
 import { allPosts, postsFor, catName, langOf, slugOf, postUrl, familyOf, type Post } from '../lib/content';
+import { imgAttrs } from '../lib/images';
 import tagList from '../data/tags.json';
 
 interface Props { post: Post }
@@ -22,13 +23,17 @@ const showDek = !!d.description && !bodyText.startsWith(d.description.replace(/â
 const all = await allPosts();
 const twin = all.find((p) => slugOf(p) === slugOf(post) && langOf(p) !== lang);
 
+// Related: same section first, then its sub-sections, then the newest posts. Stops at three.
 const pool = (await postsFor(lang)).filter((p) => p.id !== post.id);
-const fam = familyOf(d.category);
-const related = [
-  ...pool.filter((p) => p.data.category === d.category),
-  ...pool.filter((p) => p.data.category !== d.category && fam.includes(p.data.category)),
-  ...pool,
-].filter((p, i, arr) => arr.findIndex((x) => x.id === p.id) === i).slice(0, 3);
+const fam = new Set(familyOf(d.category));
+const related: Post[] = [];
+const picked = new Set<string>();
+for (const test of [(p: Post) => p.data.category === d.category, (p: Post) => fam.has(p.data.category), () => true]) {
+  for (const p of pool) {
+    if (related.length === 3) break;
+    if (!picked.has(p.id) && test(p)) { picked.add(p.id); related.push(p); }
+  }
+}
 
 const tagSlug = (name: string) => tagList.find((x) => x.name === name)?.slug ?? encodeURIComponent(name);
 const pageUrl = new URL(postUrl(post), Astro.site).href;
@@ -37,6 +42,9 @@ const pageUrl = new URL(postUrl(post), Astro.site).href;
 const downloadHref = !d.download ? null : d.file || `/downloads/${lang === 'en' ? 'en/' : ''}${slugOf(post)}.pdf`;
 const downloadLabel = d.file ? t.downloadFile : t.downloadPdf;
 const downloadName = d.file ? undefined : `repsology-${slugOf(post)}.pdf`;
+// scripts/pdf.mjs reads this tag from the built page to know which PDFs to make
+const pdfPath = d.download && !d.file ? downloadHref : null;
+const cover = await imgAttrs(d.cover, '(max-width: 1200px) 100vw, 1200px');
 
 const schema = {
   '@context': 'https://schema.org',
@@ -53,7 +61,9 @@ const schema = {
 };
 ---
 <Base lang={lang} title={d.title} description={d.description} image={d.cover} type="article" altPath={twin ? postUrl(twin) : undefined}>
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  {/* Escape characters that could end the script tag early, so text in an article can't inject markup */}
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')} />
+  {pdfPath && <meta name="repsology:pdf" content={pdfPath} slot="head" />}
   <article class="article" data-pagefind-body>
     <header class="wrap article-head">
       <div class="print-brand" aria-hidden="true"><img src="/media/logo.png" alt="" width="150" height="40" /><span dir="ltr">repsology.org</span></div>
@@ -79,7 +89,7 @@ const schema = {
 
     {d.cover && (
       <figure class="wrap article-cover">
-        <div class="wedge wedge--wide"><img src={d.cover} alt={d.coverAlt} fetchpriority="high" /></div>
+        <div class="wedge wedge--wide"><img {...cover} alt={d.coverAlt} fetchpriority="high" /></div>
       </figure>
     )}
 

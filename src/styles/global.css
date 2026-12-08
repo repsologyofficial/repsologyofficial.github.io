@@ -345,6 +345,29 @@ html[lang='en'] .prose { line-height: 1.7; }
   .lib-item-cover { max-width: 220px; }
 }
 
+/* ---------- pager ---------- */
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem; margin-top: 0.5rem; font-size: var(--t-sm); }
+.pager ol { display: flex; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+.pager a, .pager span { display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding-inline: 0.75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; font-weight: 600; }
+.pager a:hover { border-color: var(--green); }
+.pager [aria-current='page'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.page-no { color: var(--ink-3); font-weight: 600; }
+
+/* ---------- analytics consent ---------- */
+.consent {
+  position: fixed; inset-inline: 1rem; inset-block-end: 1rem; z-index: 20; max-width: 560px; margin-inline: auto;
+  display: grid; gap: 0.9rem; padding: 1.1rem 1.25rem; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 30px rgb(15 42 35 / 0.18); font-size: var(--t-sm);
+}
+.consent[hidden] { display: none; }
+.consent a { color: var(--green-deep); font-weight: 600; }
+.consent-actions { display: flex; gap: 0.5rem; }
+.btn-quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn-quiet:hover { background: var(--mint); color: var(--ink); }
+.footer-links { display: inline-flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: #fff; cursor: pointer; }
+.link-btn:hover { color: var(--green); text-decoration: underline; }
+
 /* ---------- download + print (the PDF of an article is this print view) ---------- */
 .download-row { margin-top: 0.25rem; }
 .print-brand { display: none; }
@@ -352,7 +375,7 @@ html[lang='en'] .prose { line-height: 1.7; }
 @media print {
   @page { size: A4; margin: 16mm 15mm 18mm; }
   body { background: #fff; font-size: 11.5pt; }
-  .site-header, .site-footer, .skip, .article-aside, .related, .tags, .download-row, .story-band { display: none !important; }
+  .site-header, .site-footer, .skip, .article-aside, .related, .tags, .download-row, .story-band, .consent { display: none !important; }
   .print-brand { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10pt; margin-bottom: 6pt; border-bottom: 1.5pt solid var(--green); }
   .print-brand img { width: 120px; }
   .print-brand span { font-size: 9pt; color: var(--ink-2); }

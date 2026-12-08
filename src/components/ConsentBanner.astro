@@ -1,0 +1,71 @@
+---
+import { site, url, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ar = lang === 'ar';
+---
+{site.gaId && (
+  <div class="consent" id="consent" data-ga={site.gaId} role="region" aria-label={ar ? 'الخصوصية' : 'Privacy'} hidden>
+    <p>
+      {ar
+        ? 'نستخدم Google Analytics لنعرف عدد الزوار والمقالات الأكثر قراءة، ولا يعمل إلا بعد موافقتك.'
+        : 'We use Google Analytics to count visitors and see which articles people read. It only runs if you agree.'}
+      {' '}<a href={url(lang, '/privacy-policy/')}>{ar ? 'سياسة الخصوصية' : 'Privacy policy'}</a>
+    </p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-small" data-consent="granted">{ar ? 'موافق' : 'Accept'}</button>
+      <button type="button" class="btn btn-small btn-quiet" data-consent="denied">{ar ? 'رفض' : 'Decline'}</button>
+    </div>
+  </div>
+)}
+
+<script is:inline>
+  // Google Analytics loads only after the visitor clicks "Accept". The choice is kept in this browser,
+  // and "Privacy settings" in the footer reopens this box to change it.
+  (() => {
+    const box = document.getElementById('consent');
+    if (!box) return;
+    const KEY = 'repsology-analytics';
+    const id = box.dataset.ga;
+    const get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    const set = (v) => { try { localStorage.setItem(KEY, v); } catch {} };
+    const load = () => {
+      if (window.__repsologyGa) return;
+      window.__repsologyGa = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', id);
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+    };
+    const clearGaCookies = () => {
+      document.cookie.split(';').map((c) => c.trim().split('=')[0]).filter((n) => /^_ga/.test(n)).forEach((n) => {
+        for (const domain of ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')]) {
+          document.cookie = n + '=; Max-Age=0; path=/' + (domain ? '; domain=' + domain : '');
+        }
+      });
+    };
+    const choice = get();
+    if (choice === 'granted') load();
+    else if (choice !== 'denied') box.hidden = false;
+    box.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-consent]');
+      if (!btn) return;
+      const v = btn.dataset.consent;
+      set(v);
+      box.hidden = true;
+      if (v === 'granted') load();
+      else {
+        if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        clearGaCookies();
+      }
+    });
+    document.querySelectorAll('[data-privacy-settings]').forEach((b) => b.addEventListener('click', () => {
+      box.hidden = false;
+      box.querySelector('button').focus();
+    }));
+  })();
+</script>

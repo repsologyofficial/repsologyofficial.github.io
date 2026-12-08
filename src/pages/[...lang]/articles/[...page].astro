@@ -1,0 +1,19 @@
+---
+import ListView from '../../../views/ListView.astro';
+import { ui, url, type Lang } from '../../../i18n';
+import { postsFor } from '../../../lib/content';
+import { LANGS, langParam, paginate, PAGE_SIZE } from '../../../lib/routes';
+// /articles/, /articles/page/2/ … in both languages
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of LANGS) {
+    for (const p of paginate(await postsFor(lang), PAGE_SIZE.articles)) {
+      out.push({ params: { lang: langParam(lang), page: p.param }, props: { lang, items: p.items, page: p.page } });
+    }
+  }
+  return out;
+}
+const { lang, items, page } = Astro.props;
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+---
+<ListView lang={lang} title={ui[lang].articles} posts={items} page={page} base={url(lang, '/articles/')} altPath={url(other, '/articles/')} />

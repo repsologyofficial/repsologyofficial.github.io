@@ -7,13 +7,32 @@ export type Category = { slug: string; ar: string; en: string; parent?: string; 
 
 export const cats = categories as Category[];
 
+// Check the category tree once: every parent must exist, and no category may be its own ancestor.
+for (const c of cats) {
+  const seen = new Set<string>([c.slug]);
+  let p = c.parent;
+  while (p) {
+    if (!cats.some((x) => x.slug === p)) throw new Error(`categories.json: "${c.slug}" has unknown parent "${p}"`);
+    if (seen.has(p)) throw new Error(`categories.json: circular parent chain at "${c.slug}"`);
+    seen.add(p);
+    p = cats.find((x) => x.slug === p)?.parent;
+  }
+}
+
 export const slugOf = (p: Post) => p.id.split('/').pop()!;
 export const langOf = (p: Post): Lang => (p.id.startsWith('en/') ? 'en' : 'ar');
 
+// A build calls allPosts() from almost every page; load and sort once.
+// The dev server skips the cache so edits show up right away.
+let cached: Promise<Post[]> | undefined;
 /** Published posts, newest first. */
-export async function allPosts() {
-  const list = await getCollection('posts', (p) => !p.data.draft);
-  return list.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+export function allPosts(): Promise<Post[]> {
+  const load = async () => {
+    const list = await getCollection('posts', (p) => !p.data.draft);
+    return list.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  };
+  if (!import.meta.env.PROD) return load();
+  return (cached ??= load());
 }
 
 /**
@@ -35,12 +54,16 @@ export const catName = (slug: string, lang: Lang) => {
   return c ? c[lang] : slug;
 };
 
-/** A category plus all of its sub-categories */
-export const familyOf = (slug: string): string[] => [slug, ...cats.filter((c) => c.parent === slug).flatMap((c) => familyOf(c.slug))];
+/** A category plus all of its sub-categories, at any depth (the tree is checked for loops above) */
+export const familyOf = (slug: string, seen = new Set<string>()): string[] => {
+  if (seen.has(slug)) return [];
+  seen.add(slug);
+  return [slug, ...cats.filter((c) => c.parent === slug).flatMap((c) => familyOf(c.slug, seen))];
+};
 
 export const inCategory = (posts: Post[], slug: string) => {
-  const fam = familyOf(slug);
-  return posts.filter((p) => [p.data.category, ...p.data.also].some((c) => fam.includes(c)));
+  const fam = new Set(familyOf(slug));
+  return posts.filter((p) => fam.has(p.data.category) || p.data.also.some((c) => fam.has(c)));
 };
 
 export const navCats = () => cats.filter((c) => c.nav).sort((a, b) => a.nav! - b.nav!);

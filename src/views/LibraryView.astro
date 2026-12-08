@@ -1,21 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import LibraryCard from '../components/LibraryCard.astro';
+import Pager from '../components/Pager.astro';
 import { ui, url, type Lang } from '../i18n';
-import { libraryItems, libTopics, topicUrl, topicName } from '../lib/library';
+import { libraryItems, libTopics, topicUrl, topicName, type Item } from '../lib/library';
+import { pageHref, type PageInfo } from '../lib/routes';
 
-interface Props { lang: Lang; topic?: string }
-const { lang, topic } = Astro.props;
+interface Props { lang: Lang; topic?: string; items: Item[]; page: PageInfo }
+const { lang, topic, items, page } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'ar' ? 'en' : 'ar';
 const all = await libraryItems();
-const items = topic ? all.filter((i) => i.data.topic === topic) : all;
 const used = libTopics.filter((tp) => all.some((i) => i.data.topic === tp.slug));
-const title = topic ? `${t.library}: ${topicName(topic, lang)}` : t.library;
+const base = topic ? topicUrl(lang, topic) : url(lang, '/library/');
+const otherBase = topic ? topicUrl(other, topic) : url(other, '/library/');
+const heading = topic ? topicName(topic, lang) : t.library;
+const pageLabel = lang === 'ar' ? `صفحة ${page.number}` : `Page ${page.number}`;
+const title = (topic ? `${t.library}: ${heading}` : t.library) + (page.number > 1 ? ` | ${pageLabel}` : '');
 ---
-<Base lang={lang} title={title} description={t.libraryIntro} altPath={topic ? url(other, `/library/topic/${topic}/`) : url(other, '/library/')}>
+<Base lang={lang} title={title} description={t.libraryIntro} altPath={pageHref(otherBase, page.number)}>
   <header class="wrap list-head">
-    <h1>{topic ? topicName(topic, lang) : t.library}</h1>
+    <h1>{heading}{page.number > 1 && <span class="page-no"> | {pageLabel}</span>}</h1>
     <p>{t.libraryIntro}</p>
     {used.length > 0 && (
       <ul class="chips">
@@ -28,5 +33,6 @@ const title = topic ? `${t.library}: ${topicName(topic, lang)}` : t.library;
     {items.length === 0
       ? <p class="empty">{t.libraryEmpty}</p>
       : <div class="lib-grid">{items.map((i) => <LibraryCard item={i} lang={lang} headingLevel="h2" />)}</div>}
+    <Pager lang={lang} base={base} page={page} />
   </section>
 </Base>

@@ -1,0 +1,12 @@
+---
+import LibraryItem from '../../../views/LibraryItem.astro';
+import { libraryItems } from '../../../lib/library';
+import { LANGS, langParam } from '../../../lib/routes';
+// one page per file: /library/<slug>/ and /en/library/<slug>/
+export async function getStaticPaths() {
+  const items = await libraryItems();
+  return LANGS.flatMap((lang) => items.map((item) => ({ params: { lang: langParam(lang), slug: item.id }, props: { lang, item } })));
+}
+const { lang, item } = Astro.props;
+---
+<LibraryItem item={item} lang={lang} />

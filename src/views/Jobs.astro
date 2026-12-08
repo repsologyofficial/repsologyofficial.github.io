@@ -1,13 +1,16 @@
 ---
-import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import PageShell from './PageShell.astro';
+import Pager from '../components/Pager.astro';
 import { ui, url, formatDate, type Lang } from '../i18n';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import { pageHref, type PageInfo } from '../lib/routes';
+
+interface Props { lang: Lang; jobs: CollectionEntry<'jobs'>[]; page: PageInfo }
+const { lang, jobs, page } = Astro.props;
 const ar = lang === 'ar';
-const jobs = (await getCollection('jobs')).sort((a, b) => Number(b.data.open) - Number(a.data.open) || b.data.date.valueOf() - a.data.date.valueOf());
+const pageLabel = ar ? `صفحة ${page.number}` : `Page ${page.number}`;
 ---
-<PageShell lang={lang} title={ui[lang].jobs} intro={ar ? 'وظائف متاحة في شركات الأدوية والرعاية الصحية.' : 'Open roles at pharma and healthcare companies. Job posts are in Arabic.'} altPath={url(ar ? 'en' : 'ar', '/jobs/')}>
+<PageShell lang={lang} title={ui[lang].jobs + (page.number > 1 ? ` | ${pageLabel}` : '')} intro={ar ? 'وظائف متاحة في شركات الأدوية والرعاية الصحية.' : 'Open roles at pharma and healthcare companies. Job posts are in Arabic.'} altPath={pageHref(url(ar ? 'en' : 'ar', '/jobs/'), page.number)}>
   {jobs.length === 0 ? <p class="empty">{ar ? 'لا توجد وظائف متاحة الآن.' : 'No open jobs right now.'}</p> : (
     <ul class="job-list">
       {jobs.map((j) => (
@@ -20,4 +23,5 @@ const jobs = (await getCollection('jobs')).sort((a, b) => Number(b.data.open) - 
       ))}
     </ul>
   )}
+  <Pager lang={lang} base={url(lang, '/jobs/')} page={page} />
 </PageShell>

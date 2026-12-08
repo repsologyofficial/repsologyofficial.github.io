@@ -1,6 +1,7 @@
 ---
 import { ui, type Lang } from '../i18n';
 import { itemUrl, topicUrl, topicName, fileInfo, type Item } from '../lib/library';
+import { imgAttrs } from '../lib/images';
 
 interface Props { item: Item; lang: Lang; headingLevel?: 'h2' | 'h3' }
 const { item, lang, headingLevel = 'h3' } = Astro.props;
@@ -9,11 +10,12 @@ const d = item.data;
 const href = itemUrl(lang, item);
 const { ext, size } = fileInfo(d.file);
 const H = headingLevel;
+const cover = await imgAttrs(d.cover, '(max-width: 640px) 100vw, 260px');
 ---
 <article class="lib-card">
   <a class="lib-cover" href={href} tabindex="-1" aria-hidden="true">
     {d.cover
-      ? <img src={d.cover} alt="" loading="lazy" decoding="async" />
+      ? <img {...cover} alt="" loading="lazy" decoding="async" />
       : <span class="lib-cover-text" lang={d.fileLang} dir={d.fileLang === 'ar' ? 'rtl' : 'ltr'}>{d.title}</span>}
   </a>
   <div class="lib-body">

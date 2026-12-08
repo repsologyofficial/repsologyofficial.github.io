@@ -1,0 +1,6 @@
+---
+import V from '../../views/Search.astro';
+import { perLang } from '../../lib/routes';
+export const getStaticPaths = perLang;
+---
+<V lang={Astro.props.lang} />

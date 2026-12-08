@@ -1,25 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
+import Pager from '../components/Pager.astro';
 import { ui, type Lang } from '../i18n';
 import type { Post } from '../lib/content';
+import type { PageInfo } from '../lib/routes';
 
 interface Props {
   lang: Lang;
   title: string;
   intro?: string;
+  /** The posts on this page only */
   posts: Post[];
+  page: PageInfo;
+  /** First page of this list in this language, ending with / */
+  base: string;
   altPath?: string;
   chips?: { href: string; label: string; current?: boolean }[];
 }
-const { lang, title, intro, posts, altPath, chips = [] } = Astro.props;
+const { lang, title, intro, posts, page, base, altPath, chips = [] } = Astro.props;
 const t = ui[lang];
+const onFirst = page.number === 1;
 const [first, ...rest] = posts;
+const pageLabel = lang === 'ar' ? `صفحة ${page.number}` : `Page ${page.number}`;
 ---
-<Base lang={lang} title={title} description={intro} altPath={altPath}>
+<Base lang={lang} title={onFirst ? title : `${title} | ${pageLabel}`} description={intro} altPath={altPath}>
   <header class="wrap list-head">
-    <h1>{title}</h1>
-    {intro && <p>{intro}</p>}
+    <h1>{title}{!onFirst && <span class="page-no"> | {pageLabel}</span>}</h1>
+    {intro && onFirst && <p>{intro}</p>}
     {chips.length > 0 && (
       <ul class="chips">
         {chips.map((c) => <li><a href={c.href} aria-current={c.current ? 'page' : undefined}>{c.label}</a></li>)}
@@ -30,8 +38,13 @@ const [first, ...rest] = posts;
     <p class="wrap empty">{t.noPosts}</p>
   ) : (
     <section class="wrap list-body">
-      <div class="list-lead"><PostCard post={first} lang={lang} variant="lead" eager headingLevel="h2" /></div>
-      {rest.length > 0 && <div class="card-grid">{rest.map((p) => <PostCard post={p} lang={lang} headingLevel="h2" />)}</div>}
+      {onFirst
+        ? <>
+            <div class="list-lead"><PostCard post={first} lang={lang} variant="lead" eager headingLevel="h2" /></div>
+            {rest.length > 0 && <div class="card-grid">{rest.map((p) => <PostCard post={p} lang={lang} headingLevel="h2" />)}</div>}
+          </>
+        : <div class="card-grid">{posts.map((p) => <PostCard post={p} lang={lang} headingLevel="h2" />)}</div>}
+      <Pager lang={lang} base={base} page={page} />
     </section>
   )}
 </Base>
